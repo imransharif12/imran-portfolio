@@ -1,10 +1,11 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import About from "./components/About";
-import Skills from "./components/Skills";
-import Experience from "./components/Experience";
+import Services from "./components/Services";
 import Projects from "./components/Projects";
-import Education from "./components/Education";
+import Skills from "./components/Skills";
+import Stats from "./components/Stats";
+import About from "./components/About";
+import Testimonials from "./components/Testimonials";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
@@ -13,11 +14,12 @@ function App() {
     <div className="min-h-screen bg-primary text-text">
       <Navbar />
       <Hero />
-      <About />
-      <Skills />
-      <Experience />
+      <Services />
       <Projects />
-      <Education />
+      <Skills />
+      <Stats />
+      <About />
+      <Testimonials />
       <Contact />
       <Footer />
     </div>

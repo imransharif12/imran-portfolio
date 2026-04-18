@@ -12,90 +12,112 @@ export default function Projects() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          {/* Section header */}
           <div className="flex items-center gap-3 mb-2">
-            <span className="text-cyan-500 font-mono text-sm">04.</span>
+            <span className="text-cyan-500 font-mono text-sm">02.</span>
             <h2 className="text-3xl md:text-4xl font-bold text-white">
-              Featured Projects
+              Selected case studies
             </h2>
             <div className="hidden sm:block flex-1 h-px bg-gradient-to-r from-cyan-500/30 to-transparent ml-4" />
           </div>
           <p className="text-slate-500 font-mono text-sm mb-12 ml-10">
-            // production SaaS platforms I've architected and shipped
+            // real platforms, shipped to production, still running
           </p>
 
           <div className="space-y-8">
             {projects.map((project, i) => (
-              <motion.div
+              <motion.article
                 key={project.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
                 className="bg-primary/80 rounded-xl border border-border overflow-hidden hover:border-cyan-500/20 transition-all duration-500 group"
               >
-                {/* Project header bar */}
                 <div className={`h-1 bg-gradient-to-r ${project.gradient}`} />
 
-                <div className="p-6 md:p-8">
-                  {/* Title row */}
-                  <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
+                <div className="p-6 md:p-10">
+                  <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
                     <div>
                       <div className="flex items-center gap-3 mb-1">
                         <div
                           className="w-3 h-3 rounded-full"
-                          style={{ backgroundColor: project.accentColor }}
+                          style={{ backgroundColor: project.accent }}
                         />
-                        <h3 className="text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors">
+                        <h3 className="text-2xl md:text-3xl font-bold text-white group-hover:text-cyan-400 transition-colors">
                           {project.title}
                         </h3>
                       </div>
                       <p
                         className="font-mono text-sm ml-6"
-                        style={{ color: project.accentColor }}
+                        style={{ color: project.accent }}
                       >
                         {project.subtitle}
                       </p>
                     </div>
+                    <span
+                      className="text-[11px] font-mono px-3 py-1 rounded-full border uppercase tracking-wider"
+                      style={{
+                        color: project.accent,
+                        borderColor: `${project.accent}30`,
+                        backgroundColor: `${project.accent}08`,
+                      }}
+                    >
+                      {project.industry}
+                    </span>
                   </div>
 
-                  {/* Description */}
-                  <p className="text-slate-400 text-sm mb-6 ml-6 leading-relaxed">
-                    {project.description}
-                  </p>
-
-                  {/* Features grid */}
-                  <div className="grid sm:grid-cols-2 gap-3 mb-6 ml-6">
-                    {project.features.map((f) => (
-                      <div
-                        key={f.label}
-                        className="bg-surface rounded-lg p-4 border border-border hover:border-cyan-500/15 transition-colors"
-                      >
-                        <div className="flex items-center gap-2 mb-1.5">
-                          <span className="text-cyan-500 font-mono text-xs">
-                            &gt;
-                          </span>
-                          <span className="text-sm font-semibold text-white">
-                            {f.label}
-                          </span>
-                        </div>
-                        <p className="text-xs text-slate-500 leading-relaxed ml-4">
-                          {f.desc}
-                        </p>
+                  <div className="grid md:grid-cols-3 gap-6 mb-6">
+                    <div>
+                      <div className="text-[11px] font-mono text-slate-500 uppercase tracking-wider mb-2">
+                        Problem
                       </div>
-                    ))}
+                      <p className="text-sm text-slate-300 leading-relaxed">
+                        {project.problem}
+                      </p>
+                    </div>
+                    <div>
+                      <div className="text-[11px] font-mono text-slate-500 uppercase tracking-wider mb-2">
+                        Solution
+                      </div>
+                      <p className="text-sm text-slate-300 leading-relaxed">
+                        {project.solution}
+                      </p>
+                    </div>
+                    <div>
+                      <div
+                        className="text-[11px] font-mono uppercase tracking-wider mb-2"
+                        style={{ color: project.accent }}
+                      >
+                        Results
+                      </div>
+                      <ul className="space-y-2">
+                        {project.results.map((r) => (
+                          <li
+                            key={r}
+                            className="text-sm text-slate-300 leading-snug flex gap-2"
+                          >
+                            <span
+                              className="mt-1 shrink-0 font-mono text-xs"
+                              style={{ color: project.accent }}
+                            >
+                              →
+                            </span>
+                            {r}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
 
-                  {/* Tech tags */}
-                  <div className="flex flex-wrap gap-2 ml-6 pt-4 border-t border-border">
+                  <div className="flex flex-wrap gap-2 pt-5 border-t border-border">
                     {project.tech.map((t) => (
                       <span
                         key={t}
                         className="px-3 py-1 text-xs font-mono rounded-md border"
                         style={{
-                          color: project.accentColor,
-                          borderColor: `${project.accentColor}25`,
-                          backgroundColor: `${project.accentColor}08`,
+                          color: project.accent,
+                          borderColor: `${project.accent}25`,
+                          backgroundColor: `${project.accent}08`,
                         }}
                       >
                         {t}
@@ -103,7 +125,7 @@ export default function Projects() {
                     ))}
                   </div>
                 </div>
-              </motion.div>
+              </motion.article>
             ))}
           </div>
         </motion.div>

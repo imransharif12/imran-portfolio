@@ -1,6 +1,12 @@
 import { motion } from "framer-motion";
-import { HiMail, HiPhone, HiLocationMarker, HiArrowRight } from "react-icons/hi";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import {
+  HiMail,
+  HiPhone,
+  HiLocationMarker,
+  HiArrowRight,
+  HiCheck,
+} from "react-icons/hi";
+import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { personalInfo } from "../data/portfolioData";
 
 const contactCards = [
@@ -9,74 +15,108 @@ const contactCards = [
     label: "Email",
     value: personalInfo.email,
     href: `mailto:${personalInfo.email}`,
-    color: "cyan",
   },
   {
     icon: <HiPhone className="text-2xl" />,
-    label: "Phone",
+    label: "Phone / WhatsApp",
     value: personalInfo.phone,
-    href: `tel:${personalInfo.phone}`,
-    color: "purple",
+    href: `tel:${personalInfo.phone.replace(/[^+\d]/g, "")}`,
   },
   {
     icon: <HiLocationMarker className="text-2xl" />,
-    label: "Location",
+    label: "Based in",
     value: personalInfo.location,
     href: null,
-    color: "emerald",
   },
+];
+
+const guarantees = [
+  "Reply within 24 hours — usually much sooner",
+  "Fixed scope + fixed quote before any work begins",
+  "First 30-minute discovery call is free",
+  "30 days of post-launch support on every build",
 ];
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-24 bg-surface relative overflow-hidden">
-      <div className="absolute inset-0 grid-bg opacity-30" />
-      {/* Glow effects */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-cyan-500/5 rounded-full blur-3xl" />
+    <section
+      id="contact"
+      className="py-24 bg-primary relative overflow-hidden"
+    >
+      <div className="absolute inset-0 grid-bg opacity-50" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-cyan-500/10 rounded-full blur-3xl" />
 
-      <div className="max-w-4xl mx-auto px-6 relative z-10">
+      <div className="max-w-5xl mx-auto px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          {/* Section header */}
           <div className="flex items-center gap-3 mb-2">
-            <span className="text-cyan-500 font-mono text-sm">06.</span>
+            <span className="text-cyan-500 font-mono text-sm">07.</span>
             <h2 className="text-3xl md:text-4xl font-bold text-white">
-              Get In Touch
+              Let's build something worth shipping
             </h2>
             <div className="hidden sm:block flex-1 h-px bg-gradient-to-r from-cyan-500/30 to-transparent ml-4" />
           </div>
-          <p className="text-slate-500 font-mono text-sm mb-6 ml-10">
-            // let's build something together
+          <p className="text-slate-500 font-mono text-sm mb-12 ml-10">
+            // book a free 30-min call
           </p>
 
-          {/* Big CTA */}
-          <div className="text-center my-16">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              <p className="text-lg text-slate-400 max-w-xl mx-auto mb-8 leading-relaxed">
-                I'm currently open to new opportunities. Whether you have a question, a project idea, or just want to say hi - my inbox is always open.
+          <div className="bg-surface rounded-2xl border border-cyan-500/20 overflow-hidden mb-10 animate-border-glow">
+            <div className="p-8 md:p-12 text-center relative">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-green-500/20 bg-green-500/5 mb-6">
+                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse-glow" />
+                <span className="text-xs font-mono text-green-400 tracking-wider">
+                  Booking Q2 projects now
+                </span>
+              </div>
+
+              <h3 className="text-2xl md:text-4xl font-bold text-white mb-4 leading-tight">
+                Have a project in mind?
+                <br />
+                <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+                  Let's map it out together.
+                </span>
+              </h3>
+              <p className="text-slate-400 max-w-xl mx-auto mb-8 leading-relaxed">
+                Tell me about the problem you're solving and the timeline you're
+                working with. You'll get a clear recommendation — even if that
+                means pointing you elsewhere.
               </p>
 
-              <a
-                href={`mailto:${personalInfo.email}`}
-                className="group inline-flex items-center gap-3 px-10 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-primary rounded-lg font-bold text-base hover:shadow-xl hover:shadow-cyan-500/25 transition-all duration-300 hover:-translate-y-0.5"
-              >
-                <HiMail className="text-xl" />
-                Say Hello
-                <HiArrowRight className="group-hover:translate-x-1 transition-transform" />
-              </a>
-            </motion.div>
+              <div className="flex flex-wrap gap-3 justify-center mb-8">
+                <a
+                  href={`mailto:${personalInfo.email}?subject=New%20project%20enquiry`}
+                  className="group inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-[#0a0a0f] rounded-lg font-bold text-sm hover:shadow-xl hover:shadow-cyan-500/30 transition-all duration-300 hover:-translate-y-0.5"
+                >
+                  <HiMail className="text-lg" />
+                  Email me
+                  <HiArrowRight className="group-hover:translate-x-1 transition-transform" />
+                </a>
+                <a
+                  href={`https://wa.me/${personalInfo.phone.replace(/[^\d]/g, "")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-8 py-3.5 border border-cyan-500/30 text-cyan-400 rounded-lg font-semibold text-sm hover:bg-cyan-500/10 hover:border-cyan-500/50 transition-all duration-300"
+                >
+                  <FaWhatsapp />
+                  WhatsApp
+                </a>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-2.5 max-w-2xl mx-auto text-left">
+                {guarantees.map((g) => (
+                  <div key={g} className="flex gap-2 items-start">
+                    <HiCheck className="text-cyan-400 mt-0.5 shrink-0" />
+                    <span className="text-xs text-slate-300">{g}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
-          {/* Contact cards */}
           <div className="grid md:grid-cols-3 gap-4">
             {contactCards.map((card, i) => {
               const Wrapper = card.href ? "a" : "div";
@@ -90,7 +130,7 @@ export default function Contact() {
                 >
                   <Wrapper
                     {...(card.href ? { href: card.href } : {})}
-                    className="block bg-primary/80 rounded-xl p-6 border border-border hover:border-cyan-500/20 transition-all duration-300 group hover:glow-border text-center"
+                    className="block bg-surface rounded-xl p-6 border border-border hover:border-cyan-500/20 transition-all duration-300 group text-center"
                   >
                     <div className="w-12 h-12 mx-auto rounded-xl bg-surface-light flex items-center justify-center text-cyan-400 mb-4 border border-border group-hover:border-cyan-500/30 transition-colors">
                       {card.icon}
@@ -107,18 +147,20 @@ export default function Contact() {
             })}
           </div>
 
-          {/* Socials */}
-          <div className="flex justify-center gap-3 mt-12">
+          <div className="flex justify-center gap-3 mt-10">
             {[
-              { icon: <FaGithub className="text-lg" />, label: "GitHub", href: "#" },
-              { icon: <FaLinkedin className="text-lg" />, label: "LinkedIn", href: "#" },
-              { icon: <HiMail className="text-lg" />, label: "Email", href: `mailto:${personalInfo.email}` },
+              { icon: <FaGithub />, label: "GitHub", href: "https://github.com/" },
+              { icon: <FaLinkedin />, label: "LinkedIn", href: "https://linkedin.com/" },
+              { icon: <HiMail />, label: "Email", href: `mailto:${personalInfo.email}` },
             ].map((s) => (
               <a
                 key={s.label}
                 href={s.href}
+                target={s.href.startsWith("mailto:") ? undefined : "_blank"}
+                rel="noopener noreferrer"
                 title={s.label}
-                className="w-11 h-11 rounded-lg border border-border bg-primary flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/30 hover:bg-cyan-500/5 transition-all duration-300"
+                aria-label={s.label}
+                className="w-11 h-11 rounded-lg border border-border bg-surface flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/30 hover:bg-cyan-500/5 transition-all duration-300"
               >
                 {s.icon}
               </a>

@@ -1,22 +1,6 @@
 import { motion } from "framer-motion";
-import { HiLocationMarker, HiMail, HiPhone, HiTerminal } from "react-icons/hi";
-import { personalInfo } from "../data/portfolioData";
-
-const stats = [
-  { value: "4+", label: "Years Building", icon: ">" },
-  { value: "5+", label: "SaaS Platforms", icon: "#" },
-  { value: "15+", label: "Technologies", icon: "$" },
-  { value: "5+", label: "Payment Integrations", icon: "&" },
-];
-
-const codeSnippet = `const developer = {
-  name: "Imran Sharif",
-  role: "Senior Full Stack Dev",
-  experience: "4+ years",
-  ecosystems: ["PHP", "JavaScript"],
-  passion: "Building SaaS that scales",
-  status: "Ready to ship 🚀"
-};`;
+import { HiLocationMarker, HiMail, HiClock } from "react-icons/hi";
+import { personalInfo, processSteps } from "../data/portfolioData";
 
 export default function About() {
   return (
@@ -29,134 +13,90 @@ export default function About() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          {/* Section header */}
           <div className="flex items-center gap-3 mb-2">
-            <span className="text-cyan-500 font-mono text-sm">01.</span>
-            <h2 className="text-3xl md:text-4xl font-bold text-white">About Me</h2>
+            <span className="text-cyan-500 font-mono text-sm">05.</span>
+            <h2 className="text-3xl md:text-4xl font-bold text-white">
+              Who you'd be working with
+            </h2>
             <div className="hidden sm:block flex-1 h-px bg-gradient-to-r from-cyan-500/30 to-transparent ml-4" />
           </div>
           <p className="text-slate-500 font-mono text-sm mb-12 ml-10">
-            // who_am_i.js
+            // short version — no filler
           </p>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
-            {/* Left - Info */}
-            <div>
+          <div className="grid lg:grid-cols-5 gap-10 items-start">
+            <div className="lg:col-span-3">
               <p className="text-lg text-slate-300 leading-relaxed mb-6">
-                I'm a Senior Full Stack Developer who specializes in building production-grade
-                SaaS platforms. With expertise spanning both{" "}
-                <span className="text-cyan-400">PHP</span> and{" "}
-                <span className="text-cyan-400">JavaScript</span> ecosystems, I architect and
-                deliver scalable solutions that power real businesses.
+                {personalInfo.shortBio}
               </p>
               <p className="text-slate-400 leading-relaxed mb-8">
-                From NDIS healthcare platforms to AI career intelligence tools, loyalty
-                marketplaces to gift card commerce - I turn complex business requirements into
-                clean, maintainable software with modern development practices.
+                I work best with founders who know their users, operators who
+                need internal tools that don't suck, and agencies who need a
+                reliable engineer on retainer. If the problem is interesting and
+                the scope is honest, I'm in.
               </p>
 
-              {/* Contact cards */}
-              <div className="space-y-3">
+              <div className="flex flex-wrap gap-3">
                 {[
                   { icon: <HiLocationMarker />, text: personalInfo.location },
+                  { icon: <HiClock />, text: personalInfo.responseTime },
                   {
                     icon: <HiMail />,
                     text: personalInfo.email,
                     href: `mailto:${personalInfo.email}`,
                   },
-                  { icon: <HiPhone />, text: personalInfo.phone },
-                ].map((item) => (
+                ].map((item) => {
+                  const content = (
+                    <>
+                      <span className="text-cyan-400">{item.icon}</span>
+                      <span className="font-mono text-xs">{item.text}</span>
+                    </>
+                  );
+                  return item.href ? (
+                    <a
+                      key={item.text}
+                      href={item.href}
+                      className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-surface border border-border hover:border-cyan-500/30 text-slate-300 hover:text-cyan-400 transition-colors"
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <div
+                      key={item.text}
+                      className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-surface border border-border text-slate-300"
+                    >
+                      {content}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="lg:col-span-2">
+              <div className="text-xs font-mono text-cyan-400/70 uppercase tracking-widest mb-4">
+                How working together looks
+              </div>
+              <div className="space-y-3">
+                {processSteps.map((s) => (
                   <div
-                    key={item.text}
-                    className="flex items-center gap-3 text-slate-400 group"
+                    key={s.step}
+                    className="bg-surface rounded-lg border border-border p-4 hover:border-cyan-500/20 transition-colors"
                   >
-                    <span className="text-cyan-500 text-lg group-hover:text-cyan-400 transition-colors">
-                      {item.icon}
-                    </span>
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        className="hover:text-cyan-400 transition-colors font-mono text-sm"
-                      >
-                        {item.text}
-                      </a>
-                    ) : (
-                      <span className="font-mono text-sm">{item.text}</span>
-                    )}
+                    <div className="flex items-center gap-3 mb-1">
+                      <span className="text-cyan-400 font-mono text-xs font-bold">
+                        {s.step}
+                      </span>
+                      <span className="text-sm font-semibold text-white">
+                        {s.title}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-400 leading-relaxed ml-9">
+                      {s.description}
+                    </p>
                   </div>
                 ))}
               </div>
             </div>
-
-            {/* Right - Code block */}
-            <div className="relative">
-              <div className="bg-surface rounded-xl border border-border overflow-hidden glow-border">
-                {/* Terminal header */}
-                <div className="flex items-center gap-2 px-4 py-3 bg-surface-light border-b border-border">
-                  <div className="flex gap-1.5">
-                    <span className="w-3 h-3 rounded-full bg-red-500/80" />
-                    <span className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                    <span className="w-3 h-3 rounded-full bg-green-500/80" />
-                  </div>
-                  <span className="text-xs font-mono text-slate-500 ml-2">
-                    about.js
-                  </span>
-                </div>
-                <pre className="p-5 text-sm font-mono overflow-x-auto">
-                  <code>
-                    {codeSnippet.split("\n").map((line, i) => (
-                      <div key={i} className="flex">
-                        <span className="text-slate-600 w-6 shrink-0 select-none text-right mr-4">
-                          {i + 1}
-                        </span>
-                        <span
-                          className="text-slate-300"
-                          dangerouslySetInnerHTML={{
-                            __html: line
-                              .replace(
-                                /(".*?")/g,
-                                '<span class="text-green-400">$1</span>'
-                              )
-                              .replace(
-                                /\b(const|let|var)\b/g,
-                                '<span class="text-purple-400">$1</span>'
-                              )
-                              .replace(
-                                /(\w+):/g,
-                                '<span class="text-cyan-400">$1</span>:'
-                              ),
-                          }}
-                        />
-                      </div>
-                    ))}
-                  </code>
-                </pre>
-              </div>
-            </div>
-          </div>
-
-          {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16">
-            {stats.map((stat, i) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="bg-surface rounded-xl p-6 border border-border hover:border-cyan-500/20 transition-all duration-300 group hover:glow-border text-center"
-              >
-                <div className="text-xs font-mono text-cyan-500/50 mb-2">
-                  {stat.icon}
-                </div>
-                <div className="text-3xl md:text-4xl font-bold text-white group-hover:text-cyan-400 transition-colors">
-                  {stat.value}
-                </div>
-                <div className="text-xs text-slate-500 mt-1 font-mono uppercase tracking-wider">
-                  {stat.label}
-                </div>
-              </motion.div>
-            ))}
           </div>
         </motion.div>
       </div>
